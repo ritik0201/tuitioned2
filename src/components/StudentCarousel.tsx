@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  CardHangingClasp,
+  HangingCurveSvg,
+  type HangingRigMetrics,
+  measureHangingRig,
+} from "@/components/HangingCurveSvg";
 
 const STUDENT_CARDS = [
   { id: "01", src: "/students/k1.webp", accent: "lav" },
@@ -18,64 +24,223 @@ export default function StudentCarousel() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const [hasEntered, setHasEntered] = useState<boolean>(false);
-  const [carouselFormed, setCarouselFormed] = useState<boolean>(false);
-  const [pinnedProgress, setPinnedProgress] = useState<number>(0);
-  const [maxScrollX, setMaxScrollX] = useState<number>(1100);
-  const [autoIndex, setAutoIndex] = useState<number>(0);
-  const [isPaused, setIsPaused] = useState<boolean>(false);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [carouselFormed, setCarouselFormed] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [trackOffsetX, setTrackOffsetX] = useState(0);
+  const [glideMode, setGlideMode] = useState<"auto" | "scrub">("auto");
+  const [rigMetrics, setRigMetrics] = useState<HangingRigMetrics>({
+    width: 2200,
+    height: 110,
+    curvePath: "",
+    anchors: [],
+  });
 
+  const activeIndexRef = useRef(0);
+  const latestOffsetRef = useRef(0);
+  const lastManualScrollYRef = useRef<number | null>(null);
+  const isPausedByUserRef = useRef(false);
+  const pauseTimerRef = useRef<number | null>(null);
+  const dragStateRef = useRef<{
+    active: boolean;
+    startX: number;
+    startOffset: number;
+    moved: boolean;
+  }>({ active: false, startX: 0, startOffset: 0, moved: false });
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
+
+  useEffect(() => {
+    latestOffsetRef.current = trackOffsetX;
+  }, [trackOffsetX]);
+
+  const pauseAutoGlide = useCallback(() => {
+    isPausedByUserRef.current = true;
+    if (pauseTimerRef.current !== null) {
+      window.clearTimeout(pauseTimerRef.current);
+    }
+    pauseTimerRef.current = window.setTimeout(() => {
+      isPausedByUserRef.current = false;
+      pauseTimerRef.current = null;
+    }, 5500);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (pauseTimerRef.current !== null) {
+        window.clearTimeout(pauseTimerRef.current);
+      }
+    };
+  }, []);
+
+  const updateRigMetrics = useCallback(() => {
+    const measured = measureHangingRig(
+      trackRef.current,
+      cardRefs.current.slice(0, STUDENT_CARDS.length)
+    );
+    if (measured) {
+      setRigMetrics(measured);
+    }
+  }, []);
+
+  const computeMaxScroll = useCallback(() => {
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!viewport || !track) return 0;
+
+    const styles = window.getComputedStyle(viewport);
+    const padLeft = parseFloat(styles.paddingLeft) || 0;
+    const padRight = parseFloat(styles.paddingRight) || 0;
+    const innerWidth = Math.max(viewport.clientWidth - padLeft - padRight, 260);
+    return Math.max(0, track.scrollWidth - innerWidth);
+  }, []);
+
+  const getOffsetForIndex = useCallback(
+    (index: number) => {
+      const maxScroll = computeMaxScroll();
+      if (maxScroll <= 0) return 0;
+      const ratio = index / Math.max(STUDENT_CARDS.length - 1, 1);
+      return ratio * maxScroll;
+    },
+    [computeMaxScroll]
+  );
+
+  // Trigger entrance animation & track visibility
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setIsInView(entry.isIntersecting);
+          if (entry.isIntersecting) {
+            setHasEntered(true);
+          }
+        }
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(viewport);
+    return () => observer.disconnect();
+  }, []);
+
+  // Wait for alternating entrance cards to settle before showing the hanging curve
+  useEffect(() => {
+    if (!hasEntered) return;
+    const formTimer = window.setTimeout(() => {
+      setCarouselFormed(true);
+    }, 1150);
+    return () => window.clearTimeout(formTimer);
+  }, [hasEntered]);
+
+  // Smooth auto-glide when in view and idle on desktop
+  useEffect(() => {
+    if (!carouselFormed || !isInView || isHovered || isDragging) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    const timer = window.setInterval(() => {
+      if (window.innerWidth <= 900) return;
+      if (isPausedByUserRef.current) return;
+
+      const next = (activeIndexRef.current + 1) % STUDENT_CARDS.length;
+      setGlideMode("auto");
+      setActiveIndex(next);
+      setTrackOffsetX(getOffsetForIndex(next));
+    }, 3400);
+
+    return () => window.clearInterval(timer);
+  }, [carouselFormed, getOffsetForIndex, isDragging, isHovered, isInView]);
+
+  // Sync horizontal glide with vertical pinned scroll & window resize
   useEffect(() => {
     let ticking = false;
 
-    const updateScroll = () => {
-      if (!wrapperRef.current) return;
-      const rect = wrapperRef.current.getBoundingClientRect();
+    const updateOnScroll = () => {
+      const wrapper = wrapperRef.current;
+      if (!wrapper) return;
+
+      const rect = wrapper.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      const totalPinned = rect.height - vh;
 
-      // Trigger the alternating up/down entrance once section is well inside viewport
-      if (rect.top <= vh * 0.45 && rect.bottom >= vh * 0.35) {
+      if (rect.top <= vh * 0.6 && rect.bottom >= vh * 0.25) {
         setHasEntered(true);
-      } else if (rect.top > vh * 0.95) {
-        // Reset only when scrolled completely back above the section
-        setHasEntered(false);
-        setCarouselFormed(false);
-        setAutoIndex(0);
       }
 
-      if (totalPinned > 0) {
-        const rawPinned = -rect.top / totalPinned;
-        setPinnedProgress(Math.max(0, Math.min(1, rawPinned)));
+      if (window.innerWidth <= 900) {
+        setTrackOffsetX(0);
+        return;
       }
+
+      if (lastManualScrollYRef.current !== null) {
+        if (Math.abs(window.scrollY - lastManualScrollYRef.current) < 20) {
+          return;
+        }
+        lastManualScrollYRef.current = null;
+      }
+
+      const totalPinned = rect.height - vh;
+      if (totalPinned <= 0) return;
+
+      const currentScroll = -rect.top;
+      if (currentScroll < 0 || currentScroll > totalPinned) return;
+
+      const pinnedProgress = Math.min(Math.max(currentScroll / totalPinned, 0), 1);
+      const scrollTravel =
+        pinnedProgress <= 0.1
+          ? 0
+          : pinnedProgress >= 0.92
+            ? 1
+            : (pinnedProgress - 0.1) / 0.82;
+
+      const maxScroll = computeMaxScroll();
+      pauseAutoGlide();
+      setGlideMode("scrub");
+      setTrackOffsetX(scrollTravel * maxScroll);
+      setActiveIndex(
+        Math.min(
+          STUDENT_CARDS.length - 1,
+          Math.round(scrollTravel * (STUDENT_CARDS.length - 1))
+        )
+      );
     };
 
-    const updateLayout = () => {
-      if (trackRef.current && viewportRef.current) {
-        const scrollW = trackRef.current.scrollWidth;
-        const clientW = viewportRef.current.clientWidth;
-        setMaxScrollX(Math.max(scrollW - clientW + 32, 0));
-      }
-    };
-
-    const onScroll = () => {
+    const handleScroll = () => {
       if (!ticking) {
         window.requestAnimationFrame(() => {
-          updateScroll();
+          updateOnScroll();
           ticking = false;
         });
         ticking = true;
       }
     };
 
-    const onResize = () => {
-      updateLayout();
-      updateScroll();
+    const handleResize = () => {
+      computeMaxScroll();
+      updateRigMetrics();
+      if (window.innerWidth <= 900) {
+        setTrackOffsetX(0);
+      } else {
+        setTrackOffsetX(getOffsetForIndex(activeIndexRef.current));
+      }
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onResize);
+    computeMaxScroll();
+    updateRigMetrics();
+    updateOnScroll();
 
     let resizeObserver: ResizeObserver | undefined;
     if (
@@ -84,86 +249,110 @@ export default function StudentCarousel() {
       viewportRef.current
     ) {
       resizeObserver = new ResizeObserver(() => {
-        updateLayout();
+        computeMaxScroll();
+        updateRigMetrics();
       });
       resizeObserver.observe(trackRef.current);
       resizeObserver.observe(viewportRef.current);
     }
 
-    updateLayout();
-    updateScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
       resizeObserver?.disconnect();
     };
-  }, []);
-
-  // Wait for alternating up/down cards to finish landing, then brief pause before auto-sliding
-  useEffect(() => {
-    if (!hasEntered) return;
-    const formTimer = window.setTimeout(() => {
-      setCarouselFormed(true);
-    }, 1550);
-    return () => window.clearTimeout(formTimer);
-  }, [hasEntered]);
-
-  // Smooth auto-advance after carousel forms & settles, stopping at the end
-  useEffect(() => {
-    if (!carouselFormed || isPaused || pinnedProgress > 0.14) return;
-    if (autoIndex >= STUDENT_CARDS.length - 1) return;
-
-    const delay = autoIndex === 0 ? 900 : 1350;
-    const timer = window.setTimeout(() => {
-      setAutoIndex((prev) => Math.min(STUDENT_CARDS.length - 1, prev + 1));
-    }, delay);
-
-    return () => window.clearTimeout(timer);
-  }, [carouselFormed, isPaused, pinnedProgress, autoIndex]);
-
-  const isScrollDriven = pinnedProgress > 0.14;
-  const scrollTravel =
-    pinnedProgress <= 0.14
-      ? 0
-      : pinnedProgress >= 0.9
-        ? 1
-        : (pinnedProgress - 0.14) / 0.76;
-
-  const autoTravel = autoIndex / (STUDENT_CARDS.length - 1);
-  const carouselTravel = isScrollDriven ? scrollTravel : autoTravel;
-
-  const activeIndex = isScrollDriven
-    ? Math.min(
-        STUDENT_CARDS.length - 1,
-        Math.round(scrollTravel * (STUDENT_CARDS.length - 1))
-      )
-    : autoIndex;
+  }, [computeMaxScroll, getOffsetForIndex, pauseAutoGlide, updateRigMetrics]);
 
   const scrollToStudent = (index: number) => {
-    const clamped = Math.max(0, Math.min(STUDENT_CARDS.length - 1, index));
-    setAutoIndex(clamped);
+    const safeIdx =
+      ((index % STUDENT_CARDS.length) + STUDENT_CARDS.length) %
+      STUDENT_CARDS.length;
 
-    if (window.innerWidth <= 900 && viewportRef.current && trackRef.current) {
-      const targetCard = trackRef.current.children[clamped] as HTMLElement | undefined;
-      if (targetCard) {
-        targetCard.scrollIntoView({
-          behavior: "smooth",
-          block: "nearest",
-          inline: "center",
-        });
-      }
+    pauseAutoGlide();
+    lastManualScrollYRef.current = window.scrollY;
+    setGlideMode("auto");
+    setActiveIndex(safeIdx);
+
+    if (typeof window !== "undefined" && window.innerWidth <= 900) {
+      const card = cardRefs.current[safeIdx];
+      card?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "center",
+      });
       return;
     }
 
-    if (wrapperRef.current && isScrollDriven) {
-      const rect = wrapperRef.current.getBoundingClientRect();
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const totalPinned = wrapperRef.current.offsetHeight - window.innerHeight;
-      const targetTravel = clamped / (STUDENT_CARDS.length - 1);
-      const targetPinned = 0.14 + targetTravel * 0.76;
-      const targetY = scrollTop + rect.top + targetPinned * totalPinned;
-      window.scrollTo({ top: targetY, behavior: "smooth" });
+    setTrackOffsetX(getOffsetForIndex(safeIdx));
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (typeof window !== "undefined" && window.innerWidth <= 900) return;
+    if ((e.target as HTMLElement).closest("a, button")) return;
+
+    dragStateRef.current = {
+      active: true,
+      startX: e.clientX,
+      startOffset: latestOffsetRef.current,
+      moved: false,
+    };
+    setIsDragging(true);
+    pauseAutoGlide();
+    lastManualScrollYRef.current = window.scrollY;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragStateRef.current;
+    if (!drag.active) return;
+
+    const dx = e.clientX - drag.startX;
+    if (Math.abs(dx) > 6) {
+      drag.moved = true;
+    }
+
+    const maxScroll = computeMaxScroll();
+    const nextOffset = Math.min(Math.max(drag.startOffset - dx, 0), maxScroll);
+    latestOffsetRef.current = nextOffset;
+    setGlideMode("scrub");
+    setTrackOffsetX(nextOffset);
+
+    if (maxScroll > 0) {
+      const ratio = nextOffset / maxScroll;
+      setActiveIndex(
+        Math.min(
+          STUDENT_CARDS.length - 1,
+          Math.round(ratio * (STUDENT_CARDS.length - 1))
+        )
+      );
+    }
+  };
+
+  const finishPointerDrag = () => {
+    const drag = dragStateRef.current;
+    if (!drag.active) return;
+
+    drag.active = false;
+    setIsDragging(false);
+
+    if (drag.moved) {
+      const maxScroll = computeMaxScroll();
+      const nearestIdx =
+        maxScroll > 0
+          ? Math.min(
+              STUDENT_CARDS.length - 1,
+              Math.round(
+                (latestOffsetRef.current / maxScroll) *
+                  (STUDENT_CARDS.length - 1)
+              )
+            )
+          : activeIndexRef.current;
+      scrollToStudent(nearestIdx);
+      window.setTimeout(() => {
+        drag.moved = false;
+      }, 60);
     }
   };
 
@@ -171,11 +360,9 @@ export default function StudentCarousel() {
     ? "Ready"
     : !carouselFormed
       ? "Forming Carousel"
-      : activeIndex >= STUDENT_CARDS.length - 1
-        ? "End of Carousel"
-        : isPaused
-          ? "Paused"
-          : `${activeIndex + 1} / ${STUDENT_CARDS.length}`;
+      : isHovered
+        ? "Paused"
+        : `${activeIndex + 1} / ${STUDENT_CARDS.length}`;
 
   return (
     <section
@@ -185,8 +372,11 @@ export default function StudentCarousel() {
     >
       <div
         className="students-sticky-frame"
-        onMouseEnter={() => setIsPaused(true)}
-        onMouseLeave={() => setIsPaused(false)}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => {
+          setIsHovered(false);
+          finishPointerDrag();
+        }}
       >
         <div className="relative z-15 mx-auto flex w-full max-w-[1120px] flex-wrap items-end justify-between gap-6 px-5">
           <div>
@@ -194,7 +384,8 @@ export default function StudentCarousel() {
               Students Learning Across 10+ Countries
             </div>
             <h2 className="mb-0 text-3xl font-bold leading-tight tracking-tight sm:text-4xl lg:text-[46px]">
-              Meet our <span className="font-serif italic font-normal">students.</span>
+              Meet our{" "}
+              <span className="font-serif italic font-normal">students.</span>
             </h2>
           </div>
           <p className="mb-1 max-w-[420px] text-[15px] text-muted">
@@ -204,18 +395,27 @@ export default function StudentCarousel() {
         </div>
 
         <div
-          className={`students-viewport ${hasEntered ? "is-assembled" : ""}`}
+          className={`students-viewport select-none cursor-grab active:cursor-grabbing ${
+            hasEntered ? "is-assembled" : ""
+          }`}
           ref={viewportRef}
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={finishPointerDrag}
+          onPointerCancel={finishPointerDrag}
         >
           <div
-            className={`students-carousel-track ${
-              isScrollDriven ? "is-scroll-scrub" : "is-auto-glide"
+            className={`students-carousel-track relative items-start pt-[66px] ${
+              glideMode === "auto" ? "is-auto-glide" : "is-scroll-scrub"
             }`}
             ref={trackRef}
             style={{
-              transform: `translate3d(-${carouselTravel * maxScrollX}px, 0, 0)`,
+              transform: `translate3d(-${trackOffsetX}px, 0, 0)`,
             }}
           >
+            {/* Single overhead curved line + single vertical hanging line per card */}
+            <HangingCurveSvg metrics={rigMetrics} visible={carouselFormed} />
+
             {STUDENT_CARDS.map((student, idx) => {
               const fromTop = idx % 2 === 0;
               const isActive = idx === activeIndex && carouselFormed;
@@ -223,21 +423,30 @@ export default function StudentCarousel() {
               return (
                 <div
                   key={student.id}
+                  ref={(el) => {
+                    cardRefs.current[idx] = el;
+                  }}
                   className={`student-carousel-card ${student.accent} ${
                     fromTop ? "from-up" : "from-down"
                   } ${isActive ? "is-active" : ""}`}
                   style={
                     {
                       "--stagger-delay": `${Math.min(idx, 5) * 130}ms`,
+                      marginTop: idx % 2 === 0 ? "12px" : "0px",
                     } as React.CSSProperties
                   }
-                  onClick={() => scrollToStudent(idx)}
+                  onClick={() => {
+                    if (dragStateRef.current.moved) return;
+                    scrollToStudent(idx);
+                  }}
                 >
+                  <CardHangingClasp />
+
                   <div className="aspect-[4/5] w-full overflow-hidden rounded-xl border-2 border-line bg-cream">
                     <img
                       src={student.src}
                       alt={`Tuitioned student ${student.id}`}
-                      className="h-full w-full object-cover object-top block"
+                      className="block h-full w-full object-cover object-top"
                       loading="lazy"
                     />
                   </div>

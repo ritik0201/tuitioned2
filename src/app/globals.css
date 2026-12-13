@@ -2692,6 +2692,14 @@ footer li {
   border-top: 2px solid var(--line);
 }
 
+.countries-scroll-wrapper {
+  position: relative;
+  height: 260vh;
+  padding: 0;
+  background: var(--cream);
+  border-block: 2px solid var(--line);
+}
+
 .students-sticky-frame {
   position: sticky;
   top: 0;
@@ -2702,9 +2710,24 @@ footer li {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 24px;
-  padding: 76px 0 28px;
+  gap: 14px;
+  padding: 68px 0 18px;
   background: #ffffff;
+}
+
+.countries-sticky-frame {
+  position: sticky;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 68px 0 18px;
+  background: var(--cream);
 }
 
 .students-header {
@@ -2751,6 +2774,8 @@ footer li {
 }
 
 .student-carousel-card {
+  position: relative;
+  z-index: 5;
   width: clamp(200px, 18.5vw, 240px);
   flex-shrink: 0;
   background: #ffffff;
@@ -2768,25 +2793,51 @@ footer li {
   will-change: transform, opacity;
 }
 
-.student-carousel-card.from-up {
+.country-id-card {
+  position: relative;
+  z-index: 5;
+  width: clamp(248px, 21.5vw, 276px);
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 2px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 10px 12px;
+  box-shadow: 5px 5px 0 var(--line);
+  opacity: 0;
+  transform: translate3d(0, 320px, 0) rotate(6deg) scale(0.92);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms),
+    opacity 0.6s ease var(--stagger-delay, 0ms),
+    box-shadow 0.2s ease;
+  cursor: pointer;
+  will-change: transform, opacity;
+}
+
+.student-carousel-card.from-up,
+.country-id-card.from-up {
   transform: translate3d(0, -320px, 0) rotate(-6deg) scale(0.92);
 }
 
-.students-viewport.is-assembled .student-carousel-card {
+.students-viewport.is-assembled .student-carousel-card,
+.students-viewport.is-assembled .country-id-card {
   opacity: 1;
   transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
 }
 
-.student-carousel-card.lav {
+.student-carousel-card.lav,
+.country-id-card.lav {
   background: var(--lav2);
 }
 
-.student-carousel-card.gold {
+.student-carousel-card.gold,
+.country-id-card.gold {
   background: #fff4cc;
 }
 
 .student-carousel-card:hover,
-.student-carousel-card.is-active {
+.student-carousel-card.is-active,
+.country-id-card:hover,
+.country-id-card.is-active {
   box-shadow: 7px 7px 0 var(--line);
 }
 
@@ -2900,12 +2951,14 @@ footer li {
 }
 
 @media (max-width: 900px) {
-  .students-scroll-wrapper {
+  .students-scroll-wrapper,
+  .countries-scroll-wrapper {
     height: auto;
     padding: 64px 0;
   }
 
-  .students-sticky-frame {
+  .students-sticky-frame,
+  .countries-sticky-frame {
     position: static;
     height: auto;
     overflow: visible;
@@ -2934,11 +2987,22 @@ footer li {
     transition-delay: var(--stagger-delay, 0ms);
   }
 
-  .student-carousel-card.from-up {
+  .country-id-card {
+    width: 235px;
+    scroll-snap-align: center;
+    opacity: 0;
+    transform: translate3d(0, 70px, 0);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, box-shadow 0.2s ease;
+    transition-delay: var(--stagger-delay, 0ms);
+  }
+
+  .student-carousel-card.from-up,
+  .country-id-card.from-up {
     transform: translate3d(0, -70px, 0);
   }
 
-  .students-viewport.is-assembled .student-carousel-card {
+  .students-viewport.is-assembled .student-carousel-card,
+  .students-viewport.is-assembled .country-id-card {
     opacity: 1;
     transform: translate3d(0, 0, 0);
   }
@@ -2949,7 +3013,8 @@ footer li {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .student-carousel-card {
+  .student-carousel-card,
+  .country-id-card {
     transform: none !important;
     opacity: 1 !important;
   }
