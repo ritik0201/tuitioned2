@@ -674,15 +674,13 @@ export default function FirstGradeTutorsPageClient() {
           </div>
 
           <div className="mt-8 flex justify-center">
-            <a
+            <Link
               className={btnCoral}
-              href="https://tuition-ed.com/us-curriculum/1st-grade/"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/us-curriculum/1st-grade"
             >
               <span>View Grade 1 Curriculum</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
+            </Link>
           </div>
         </div>
       </section>

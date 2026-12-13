@@ -286,6 +286,20 @@ export default function Navbar() {
                         </li>
                         <li>
                           <Link
+                            href="/us-curriculum"
+                            onClick={() => setOpenMenu(null)}
+                            className="flex items-center justify-between rounded-lg bg-[#A3FF66]/50 p-2 border border-line hover:bg-[#A3FF66]"
+                          >
+                            <span>
+                              <b>🇺🇸 US K-12 Curriculum</b> — CCSS, TEKS, B.E.S.T. &amp; SOL
+                            </span>
+                            <span className="rounded bg-[#FF4422] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                              GUIDE
+                            </span>
+                          </Link>
+                        </li>
+                        <li>
+                          <Link
                             href="/online-tutors-from-india-to-uk"
                             onClick={() => setOpenMenu(null)}
                             className="flex items-center justify-between rounded-lg bg-[#BAE6FD]/60 p-2 border border-line hover:bg-[#BAE6FD]"
@@ -507,6 +521,16 @@ export default function Navbar() {
                   <span>Kindergarten Tutoring (Ages 4–6)</span>
                   <span className="rounded bg-[#FF4422] px-1.5 py-0.5 text-[10px] font-extrabold text-white border border-line">
                     NEW
+                  </span>
+                </Link>
+                <Link
+                  href="/us-curriculum"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between rounded-lg bg-[#A3FF66]/55 px-3 py-2 border border-line"
+                >
+                  <span>US K-12 Curriculum Guide</span>
+                  <span className="rounded bg-[#FF4422] px-1.5 py-0.5 text-[10px] font-extrabold text-white border border-line">
+                    GUIDE
                   </span>
                 </Link>
                 <Link
