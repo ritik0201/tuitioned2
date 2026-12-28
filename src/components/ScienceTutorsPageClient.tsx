@@ -72,7 +72,7 @@ const SCIENCE_SUBJECTS = [
     title: "Physics",
     desc: "Unlock the mysteries of the universe with our engaging Physics course.",
     ctaLabel: "Explore Physics Program",
-    href: "https://tuition-ed.com/k-12-tutoring/science/physics/",
+    href: "/k-12-tutoring/science/physics",
     icon: Atom,
     badge: "Mechanics · Optics · Energy",
     bg: "bg-[#BAE6FD]/50",
@@ -83,7 +83,7 @@ const SCIENCE_SUBJECTS = [
     title: "Chemistry",
     desc: "Dive into the fascinating world of atoms and molecules with Chemistry.",
     ctaLabel: "Explore Chemistry Program",
-    href: "https://tuition-ed.com/k-12-tutoring/science/chemistry/",
+    href: "/k-12-tutoring/science/chemistry",
     icon: FlaskConical,
     badge: "Atoms · Molecules · Reactions",
     bg: "bg-[#A3FF66]/45",
@@ -94,7 +94,7 @@ const SCIENCE_SUBJECTS = [
     title: "Biology",
     desc: "Explore the wonders of life with our captivating Biology course.",
     ctaLabel: "Explore Biology Program",
-    href: "https://tuition-ed.com/k-12-tutoring/science/biology/",
+    href: "/k-12-tutoring/science/biology",
     icon: Dna,
     badge: "Cells · Genetics · Ecology",
     bg: "bg-[#FBCFE8]/55",
@@ -415,14 +415,23 @@ export default function ScienceTutorsPageClient() {
                       </div>
 
                       <h3 className="mb-3 text-2xl font-bold">
-                        <a
-                          href={subject.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-2 underline-offset-4 hover:text-blue"
-                        >
-                          {subject.title}
-                        </a>
+                        {subject.href.startsWith("/") ? (
+                          <Link
+                            href={subject.href}
+                            className="underline decoration-2 underline-offset-4 hover:text-blue"
+                          >
+                            {subject.title}
+                          </Link>
+                        ) : (
+                          <a
+                            href={subject.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline decoration-2 underline-offset-4 hover:text-blue"
+                          >
+                            {subject.title}
+                          </a>
+                        )}
                       </h3>
 
                       <p className="mb-6 text-[15.5px] leading-relaxed text-ink/90">
@@ -430,15 +439,25 @@ export default function ScienceTutorsPageClient() {
                       </p>
                     </div>
 
-                    <a
-                      href={subject.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${btnLav} w-full bg-white`}
-                    >
-                      <span>{subject.ctaLabel}</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
+                    {subject.href.startsWith("/") ? (
+                      <Link
+                        href={subject.href}
+                        className={`${btnLav} w-full bg-white`}
+                      >
+                        <span>{subject.ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <a
+                        href={subject.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${btnLav} w-full bg-white`}
+                      >
+                        <span>{subject.ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4" />
+                      </a>
+                    )}
                   </motion.div>
                 );
               })}

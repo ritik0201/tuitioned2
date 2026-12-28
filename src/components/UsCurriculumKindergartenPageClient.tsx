@@ -1174,6 +1174,24 @@ export default function UsCurriculumKindergartenPageClient() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/contact-us" className="underline hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/complaint-redressal"
+                    className="underline hover:text-white"
+                  >
+                    Complaint Redressal
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="underline hover:text-white">
+                    Terms Of Service
+                  </Link>
+                </li>
+                <li>
                   <a
                     href="https://tuition-ed.com/privacy"
                     target="_blank"
@@ -1181,16 +1199,6 @@ export default function UsCurriculumKindergartenPageClient() {
                     className="hover:text-white hover:underline"
                   >
                     Privacy Policy
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href="https://tuition-ed.com/terms"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white hover:underline"
-                  >
-                    Terms Of Service
                   </a>
                 </li>
               </ul>

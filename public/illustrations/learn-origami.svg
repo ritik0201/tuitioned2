@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" rx="20" fill="#FFFDF7"/>
+  <!-- Subtle geometric paper fold grid -->
+  <path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M80 0V360M160 0V360M240 0V360M320 0V360M400 0V360M480 0V360M560 0V360" stroke="#16130F" stroke-opacity="0.06" stroke-width="1.5"/>
+
+  <!-- Origami Paper Square / Base Frame -->
+  <rect x="206" y="42" width="218" height="218" rx="18" fill="#16130F"/>
+  <rect x="198" y="34" width="218" height="218" rx="18" fill="#FEF08A" stroke="#16130F" stroke-width="3.5"/>
+  <!-- Fold crease lines inside square -->
+  <path d="M198 34L416 252M416 34L198 252" stroke="#16130F" stroke-opacity="0.2" stroke-width="2" stroke-dasharray="6 5"/>
+
+  <!-- Origami Crane Illustration (Geometric Facets) -->
+  <!-- Back Wing -->
+  <polygon points="304,132 238,56 322,98" fill="#BAE6FD" stroke="#16130F" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Body Center -->
+  <polygon points="274,158 322,98 362,148 308,194" fill="#FFFFFF" stroke="#16130F" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Neck & Head -->
+  <polygon points="362,148 396,80 374,90 342,140" fill="#FF4422" stroke="#16130F" stroke-width="3" stroke-linejoin="round"/>
+  <polygon points="396,80 416,92 384,96" fill="#D9C9FF" stroke="#16130F" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Tail -->
+  <polygon points="274,158 228,112 248,162" fill="#A3FF66" stroke="#16130F" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Front Wing -->
+  <polygon points="282,162 326,120 356,214 294,196" fill="#D9C9FF" stroke="#16130F" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Top Left Badge: Traditional Craft -->
+  <rect x="26" y="34" width="144" height="48" rx="12" fill="#16130F"/>
+  <rect x="20" y="28" width="144" height="48" rx="12" fill="#A3FF66" stroke="#16130F" stroke-width="3"/>
+  <text x="36" y="57" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#16130F">7 Origami Styles</text>
+
+  <!-- Left Mid Card: Origami Lotus -->
+  <rect x="26" y="102" width="144" height="92" rx="16" fill="#16130F"/>
+  <rect x="20" y="96" width="144" height="92" rx="16" fill="#FFFFFF" stroke="#16130F" stroke-width="3"/>
+  <text x="34" y="122" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#1F4FFF">MODELS</text>
+  <text x="34" y="143" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#16130F">Crane &amp; Lotus</text>
+  <text x="34" y="162" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#52525B">Modular &amp; Pureland</text>
+  <text x="34" y="177" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#52525B">Tessellations</text>
+
+  <!-- Bottom Left Pill: Ages & Benefits -->
+  <rect x="26" y="214" width="144" height="106" rx="16" fill="#16130F"/>
+  <rect x="20" y="208" width="144" height="106" rx="16" fill="#FFF4CC" stroke="#16130F" stroke-width="3"/>
+  <text x="34" y="234" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#16130F">COGNITIVE BOOST</text>
+  <text x="34" y="256" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#16130F">Spatial Skills</text>
+  <text x="34" y="275" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#16130F">Focus &amp; Patience</text>
+  <text x="34" y="294" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#52525B">Kids, Teens &amp; Adults</text>
+
+  <!-- Bottom Center Diagram Bar -->
+  <rect x="204" y="274" width="218" height="46" rx="12" fill="#16130F"/>
+  <rect x="198" y="268" width="218" height="46" rx="12" fill="#BAE6FD" stroke="#16130F" stroke-width="3"/>
+  <text x="216" y="296" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#16130F">Step-by-Step Fold Diagrams</text>
+
+  <!-- Right Side Cards -->
+  <rect x="444" y="34" width="176" height="82" rx="16" fill="#16130F"/>
+  <rect x="438" y="28" width="176" height="82" rx="16" fill="#D9C9FF" stroke="#16130F" stroke-width="3"/>
+  <text x="454" y="54" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#16130F">TECHNIQUES</text>
+  <text x="454" y="75" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#16130F">Wet-Folding &amp;</text>
+  <text x="454" y="93" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#16130F">Kirigami Cuts</text>
+
+  <rect x="444" y="138" width="176" height="82" rx="16" fill="#16130F"/>
+  <rect x="438" y="132" width="176" height="82" rx="16" fill="#FFFFFF" stroke="#16130F" stroke-width="3"/>
+  <text x="454" y="158" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#FF4422">INTERACTIVE</text>
+  <text x="454" y="179" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#16130F">1-on-1 Live</text>
+  <text x="454" y="197" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#52525B">Personalized Feedback</text>
+
+  <rect x="444" y="242" width="176" height="74" rx="16" fill="#16130F"/>
+  <rect x="438" y="236" width="176" height="74" rx="16" fill="#FF4422" stroke="#16130F" stroke-width="3"/>
+  <text x="456" y="268" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#FFFFFF">Free Trial Class</text>
+  <text x="456" y="290" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#FEF08A">All Ages &amp; Levels</text>
+</svg>

@@ -869,32 +869,26 @@ export default function UsCurriculumPageClient() {
                       Sciences
                     </h4>
                     <p className="text-sm leading-relaxed text-muted">
-                      <a
-                        href="https://tuition-ed.com/learn-biology/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        href="/k-12-tutoring/science/biology"
                         className="font-bold text-blue underline underline-offset-2"
                       >
                         Biology
-                      </a>
+                      </Link>
                       ,{" "}
-                      <a
-                        href="https://tuition-ed.com/learn-chemistry/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        href="/k-12-tutoring/science/chemistry"
                         className="font-bold text-blue underline underline-offset-2"
                       >
                         Chemistry
-                      </a>
+                      </Link>
                       , and{" "}
-                      <a
-                        href="https://tuition-ed.com/learn-physics/"
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <Link
+                        href="/k-12-tutoring/science/physics"
                         className="font-bold text-blue underline underline-offset-2"
                       >
                         Physics
-                      </a>{" "}
+                      </Link>{" "}
                       (including laboratory requirements).
                     </p>
                   </div>
@@ -1320,14 +1314,30 @@ export default function UsCurriculumPageClient() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://tuition-ed.com/terms"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white hover:underline"
+                  <Link href="/tutors" className="underline hover:text-white">
+                    Our Tutors
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact-us"
+                    className="underline hover:text-white"
                   >
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/complaint-redressal"
+                    className="underline hover:text-white"
+                  >
+                    Complaint Redressal
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="underline hover:text-white">
                     Terms Of Service
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

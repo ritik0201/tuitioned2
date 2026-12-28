@@ -661,6 +661,24 @@ export default function UsCurriculumThirdGradePageClient() {
                     Grade 3rd Curriculum
                   </Link>
                 </li>
+                <li>
+                  <Link href="/contact-us" className="underline hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/complaint-redressal"
+                    className="underline hover:text-white"
+                  >
+                    Complaint Redressal
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="underline hover:text-white">
+                    Terms of Service
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

@@ -903,10 +903,10 @@ export default function Home() {
               </div>
               <h3 className="mt-1 mb-1.5 text-[19px] font-bold">Coding</h3>
               <p className="mb-4 text-sm text-muted">Logic and programming for young minds.</p>
-              <a href="#demo" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
+              <Link href="/online-coding-tutors" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
                 <span>Learn More</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </motion.div>
 
             {/* Languages - Sky */}
@@ -951,10 +951,10 @@ export default function Home() {
               </div>
               <h3 className="mt-1 mb-1.5 text-[19px] font-bold">Music</h3>
               <p className="mb-4 text-sm text-muted">Instruments, vocal training and music theory.</p>
-              <a href="#demo" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
+              <Link href="/musical-instrument-courses" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
                 <span>Learn More</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </motion.div>
 
             {/* Art & creative writing - Pink */}
@@ -975,10 +975,10 @@ export default function Home() {
               </div>
               <h3 className="mt-1 mb-1.5 text-[19px] font-bold">Art &amp; creative writing</h3>
               <p className="mb-4 text-sm text-muted">Express ideas, drawing and storytelling with confidence.</p>
-              <a href="#demo" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
+              <Link href="/art-and-craft-courses" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
                 <span>Learn More</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </motion.div>
 
             {/* Chess - Mint */}
@@ -999,10 +999,10 @@ export default function Home() {
               </div>
               <h3 className="mt-1 mb-1.5 text-[19px] font-bold">Chess</h3>
               <p className="mb-4 text-sm text-muted">Critical thinking, tactical strategy and focus.</p>
-              <a href="#demo" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
+              <Link href="/learn-chess" className="mt-auto inline-flex items-center gap-1 text-xs font-bold text-[#FF4422]">
                 <span>Learn More</span>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
-              </a>
+              </Link>
             </motion.div>
           </div>
         </div>
@@ -1426,10 +1426,123 @@ export default function Home() {
             <div>
               <h4 className="mb-3 font-bold text-white">Company</h4>
               <ul className="space-y-2">
-                <li><a href="#tutors" className="hover:text-white">Tutors</a></li>
-                <li><a href="#reviews" className="hover:text-white">Reviews</a></li>
+                <li>
+                  <Link href="/tutors" className="hover:text-white">
+                    Tutors
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/reviews" className="hover:text-white">
+                    Reviews
+                  </Link>
+                </li>
                 <li><a href="#faq" className="hover:text-white">FAQ</a></li>
                 <li><a href="#demo" className="hover:text-white">Book Free Demo</a></li>
+                <li>
+                  <Link href="/online-coding-tutors" className="hover:text-white">
+                    Coding Courses
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/online-language-tutors" className="hover:text-white">
+                    Language Courses
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/art-and-craft-courses" className="hover:text-white">
+                    Art &amp; Crafts Courses
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn-chess" className="hover:text-white">
+                    Chess Coaching
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn-drums" className="hover:text-white">
+                    Drums Course
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn-flute" className="hover:text-white">
+                    Flute Course
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn-guitar" className="hover:text-white">
+                    Guitar Course
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn-keyboard" className="hover:text-white">
+                    Keyboard Course
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/learn-violin" className="hover:text-white">
+                    Violin Course
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/online-summer-camp" className="hover:text-white">
+                    Online Summer Camps
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/review-board" className="hover:text-white">
+                    Academic Review Board
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact-us" className="hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/complaint-redressal" className="hover:text-white">
+                    Complaint Redressal
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/blog" className="hover:text-white">
+                    Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="hover:text-white">
+                    Terms of Service
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="hover:text-white">
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ccpa" className="hover:text-white">
+                    CCPA Privacy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/dmca" className="hover:text-white">
+                    DMCA Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ccpa" className="hover:text-white">
+                    CCPA Privacy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/dmca" className="hover:text-white">
+                    DMCA Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/refund" className="hover:text-white">
+                    Refund Policy
+                  </Link>
+                </li>
               </ul>
             </div>
           </div>

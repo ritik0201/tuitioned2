@@ -469,14 +469,9 @@ export default function IgcseTutorsPageClient() {
             aria-label="Breadcrumb"
             className="mb-6 flex items-center gap-2 text-xs font-medium text-[#aeb8b1]"
           >
-            <a
-              href="https://tuition-ed.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-white"
-            >
+            <Link href="/" className="underline hover:text-white">
               Home
-            </a>
+            </Link>
             <span>»</span>
             <span className="text-lav">Online IGCSE Tutors</span>
           </nav>
@@ -1433,6 +1428,16 @@ export default function IgcseTutorsPageClient() {
                     Australia Tutoring
                   </Link>
                 </li>
+                <li>
+                  <Link href="/us-curriculum" className="underline hover:text-white">
+                    US Curriculum Guide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/math" className="underline hover:text-white">
+                    Online Math &amp; Algebra
+                  </Link>
+                </li>
               </ul>
             </div>
             <div>
@@ -1447,6 +1452,19 @@ export default function IgcseTutorsPageClient() {
                   >
                     Book Free IGCSE Trial
                   </a>
+                </li>
+                <li>
+                  <Link href="/contact-us" className="underline hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/complaint-redressal"
+                    className="underline hover:text-white"
+                  >
+                    Complaint Redressal
+                  </Link>
                 </li>
                 <li>Cambridge &amp; Edexcel Aligned</li>
                 <li>Core &amp; Extended Support</li>

@@ -228,14 +228,11 @@ export default function FirstGradeTutorsPageClient() {
               Home
             </Link>
             <span>»</span>
-            <Link
-              href="/k-12-tutoring/kindergarten"
-              className="underline hover:text-white"
-            >
-              Kindergarten
+            <Link href="/k-12-tutoring" className="underline hover:text-white">
+              K-12 Tutoring
             </Link>
             <span>»</span>
-            <span className="text-lav">Online Tutoring for 1st Graders</span>
+            <span className="text-lav">1st Grade Tutors</span>
           </nav>
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -512,14 +509,12 @@ export default function FirstGradeTutorsPageClient() {
                   IB PYP
                 </a>
                 . Here is exactly what your child will learn in our{" "}
-                <a
-                  href="https://tuition-ed.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/"
                   className="font-semibold text-blue underline underline-offset-2"
                 >
                   1-on-1 online tutoring
-                </a>{" "}
+                </Link>{" "}
                 or small group classes:
               </p>
             </div>
@@ -1156,6 +1151,14 @@ export default function FirstGradeTutorsPageClient() {
               <ul className="space-y-2 text-xs">
                 <li>
                   <Link
+                    href="/k-12-tutoring"
+                    className="underline hover:text-white"
+                  >
+                    K-12 Grades Overview
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/k-12-tutoring/kindergarten"
                     className="underline hover:text-white"
                   >
@@ -1203,14 +1206,22 @@ export default function FirstGradeTutorsPageClient() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://tuition-ed.com/us-curriculum/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white hover:underline"
-                  >
+                  <Link href="/us-curriculum" className="underline hover:text-white">
                     US Curriculum
-                  </a>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact-us" className="underline hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/complaint-redressal"
+                    className="underline hover:text-white"
+                  >
+                    Complaint Redressal
+                  </Link>
                 </li>
                 <li>
                   <a

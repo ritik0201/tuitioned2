@@ -261,14 +261,11 @@ export default function FourthGradeTutorsPageClient() {
               Home
             </Link>
             <span>»</span>
-            <Link
-              href="/k-12-tutoring/online-tutoring-3rd-grade"
-              className="underline hover:text-white"
-            >
-              3rd Grade
+            <Link href="/k-12-tutoring" className="underline hover:text-white">
+              K-12 Tutoring
             </Link>
             <span>»</span>
-            <span className="text-lav">Online 4th Grade Tutoring</span>
+            <span className="text-lav">4th Grade Tutoring</span>
           </nav>
 
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -980,6 +977,14 @@ export default function FourthGradeTutorsPageClient() {
               <ul className="space-y-2 text-xs">
                 <li>
                   <Link
+                    href="/k-12-tutoring"
+                    className="underline hover:text-white"
+                  >
+                    K-12 Grades Overview
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     href="/k-12-tutoring/kindergarten"
                     className="underline hover:text-white"
                   >
@@ -1035,14 +1040,22 @@ export default function FourthGradeTutorsPageClient() {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://tuition-ed.com/us-curriculum/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-white hover:underline"
-                  >
+                  <Link href="/us-curriculum" className="underline hover:text-white">
                     US Curriculum
-                  </a>
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/contact-us" className="underline hover:text-white">
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/complaint-redressal"
+                    className="underline hover:text-white"
+                  >
+                    Complaint Redressal
+                  </Link>
                 </li>
                 <li>
                   <a

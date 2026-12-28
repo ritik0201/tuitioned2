@@ -204,7 +204,7 @@ export default function Navbar() {
                           </Link>
                         </li>
                         <li>
-                          <Link href="/#enrichment" onClick={() => setOpenMenu(null)} className="block rounded-lg p-2 hover:bg-cream">
+                          <Link href="/learn-chess" onClick={() => setOpenMenu(null)} className="block rounded-lg p-2 hover:bg-cream">
                             <b className="block text-ink">Chess &amp; Strategy</b>
                             <span className="text-xs text-muted">Critical thinking &amp; tactical focus</span>
                           </Link>
