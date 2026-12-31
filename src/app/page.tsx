@@ -1529,6 +1529,11 @@ export default function Home() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/gdpr" className="hover:text-white">
+                    GDPR Notice
+                  </Link>
+                </li>
+                <li>
                   <Link href="/ccpa" className="hover:text-white">
                     CCPA Privacy
                   </Link>
@@ -1536,6 +1541,11 @@ export default function Home() {
                 <li>
                   <Link href="/dmca" className="hover:text-white">
                     DMCA Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/gdpr" className="hover:text-white">
+                    GDPR Notice
                   </Link>
                 </li>
                 <li>
@@ -1556,6 +1566,84 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebPage",
+            name: "Live K12 Online Tutoring Services | Book Private Tutors For Kids",
+            headline: "Start learning with a live online tutor.",
+            description:
+              "Our online tutoring services provide live lessons for K12 grades. Tuitioned's expert Indian tutors teach math, science, english, language and other subjects at affordable cost to USA and other countries.",
+            url: "https://tuition-ed.com/",
+            inLanguage: "en-US",
+            isPartOf: {
+              "@type": "WebSite",
+              name: "Tuitioned",
+              url: "https://tuition-ed.com/",
+            },
+            about: {
+              "@type": "EducationalOrganization",
+              name: "Tuitioned",
+              url: "https://tuition-ed.com/",
+            },
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: "Home",
+                item: "https://tuition-ed.com/",
+              },
+            ],
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((faq) => ({
+              "@type": "Question",
+              name: faq.q,
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: faq.a,
+              },
+            })),
+          }),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            name: "Tuitioned Interactive 1-on-1 Live Online Classroom",
+            description:
+              "Live, interactive one-to-one K-12 online tutoring lessons with whiteboard collaboration and personalized plans from Tuitioned.",
+            thumbnailUrl: "https://tuition-ed.com/online-tutoring.png",
+            uploadDate: "2024-03-05T00:00:00+00:00",
+            publisher: {
+              "@type": "EducationalOrganization",
+              name: "Tuitioned",
+              url: "https://tuition-ed.com/",
+            },
+          }),
+        }}
+      />
     </>
   );
 }

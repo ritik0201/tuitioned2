@@ -96,14 +96,12 @@ export default function PrivacyPageClient() {
               </p>
               <p className="text-[15px] leading-relaxed text-muted">
                 This Privacy Policy should be read together with our{" "}
-                <a
-                  href="https://tuition-ed.com/gdpr/"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Link
+                  href="/gdpr"
                   className="font-bold text-blue underline underline-offset-2"
                 >
                   GDPR Notice
-                </a>
+                </Link>
                 , which explains lawful bases, GDPR rights, and related
                 compliance information in more detail.
               </p>
@@ -690,6 +688,11 @@ export default function PrivacyPageClient() {
                 <li>
                   <Link href="/privacy" className="underline hover:text-white">
                     Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/gdpr" className="underline hover:text-white">
+                    GDPR Notice
                   </Link>
                 </li>
                 <li>
